@@ -633,6 +633,15 @@ html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
 .tiles__caption { margin: 0 0 .3rem; font-size: .9rem; color: var(--text-soft); }
 .tiles__caption[hidden] { display: none; }
 .tiles__caption:empty { margin: 0; }          /* vuota (zona che annuncia): non occupa spazio sopra lo schema */
+/* Schermi stretti (fino a 860 px): la scheda sta sopra lo schema e resta bassa. Orario e riquadro si aprono con «Mostra dettagli»
+   (tiles.js); le tessere stanno in una riga che scorre di lato. */
+.tiles__apri { display: none; }
+@media (max-width: 860px) {
+  .tiles__apri { display: inline-block; }
+  .tiles__head:not(.tiles__head--vuota):not(.tiles__head--aperta) > :is(.tiles__goal, .tiles__box) { display: none; }
+  .tiles__list { flex-wrap: nowrap; overflow: auto hidden; }
+  .tiles__list > * { flex: none; }
+}
 /* Schermi medi (861-1199 px): la sessione è una barra sopra lo schema (larga quanto schema e azioni),
    con l'intestazione, le tessere in fila e, sotto, la riga della sessione che si apre sui dettagli. */
 @media (min-width: 861px) and (max-width: 1199px) {

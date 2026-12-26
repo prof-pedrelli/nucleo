@@ -11,7 +11,8 @@
      .tiles-extra è uno spazio vuoto, fuori dal bordo, che ogni suite può riempire: su schermo largo sta subito sotto la
      scheda; se la colonna non ci sta nello schermo, resta in vista in basso: nella scheda scorrono le tessere e «Resoconto» resta fisso.
      Schermo largo: scheda a sinistra dello schema (colonna in più di .play-layout--3), tessere in griglia.
-     Schermo stretto (≤ 860 px) o pagina senza .play-layout: striscia orizzontale sopra lo schema.
+     Schermo stretto (≤ 860 px) o pagina senza .play-layout: striscia orizzontale sopra lo schema. Fino a 860 px la scheda resta bassa,
+     per non spingere giù lo schema: le tessere stanno in una riga che scorre di lato; orario e riquadro si aprono con «Mostra dettagli».
      Toccando una tessera, la sua descrizione compare in una riga piccola in cima alla colonna dello schema.
    Stati (si riconoscono dalla forma e dal segno, non solo dal colore; il NUMERO sta sempre sotto la tessera, piccolo):
      risolto   = piena con ✓          aiutato   = risolto con un aiuto: tenue con ✓
@@ -81,6 +82,21 @@ LogicaLab.tiles = (function () {
     return box;
   }
 
+  /* «Mostra dettagli» (si vede solo fino a 860 px, dal CSS): apre orario e riquadro. La scelta resta quando la scheda si ridisegna. */
+  let aperti = false;
+  function bottoneDettagli(head) {
+    const b = el('button', 'tiles__btn tiles__btn--line tiles__apri');
+    b.type = 'button';
+    function mostra() {
+      head.classList.toggle('tiles__head--aperta', aperti);
+      b.textContent = aperti ? 'Nascondi dettagli' : 'Mostra dettagli';
+      b.setAttribute('aria-expanded', String(aperti));
+    }
+    b.addEventListener('click', function () { aperti = !aperti; mostra(); });
+    mostra();
+    return b;
+  }
+
   /* ---------- Disegno ---------- */
   function render(root, caption, real) {
     const S = LogicaLab.session;
@@ -133,7 +149,7 @@ LogicaLab.tiles = (function () {
     const bPausa = el('button', 'tiles__btn tiles__btn--line', tx.tessera.pausa);
     bPausa.type = 'button';
     bPausa.addEventListener('click', function () { if (ui && ui.pauseSession) ui.pauseSession(sum.id); });
-    azioni.append(bMod, bPausa, bFine);
+    azioni.append(bMod, bPausa, bFine, bottoneDettagli(head));
     head.appendChild(azioni);
     root.insertBefore(head, slot);
     const list = el('ol', 'tiles__list');
@@ -185,10 +201,13 @@ LogicaLab.tiles = (function () {
 
   /* Tante tessere: scorrono solo loro, e la prova in corso (o l'ultima fatta) resta in vista. */
   function inVista(list) {
-    if (!list || list.scrollHeight <= list.clientHeight) return;
+    if (!list || (list.scrollHeight <= list.clientHeight && list.scrollWidth <= list.clientWidth)) return;
     const fatte = list.querySelectorAll('.tile__btn');
     const cur = list.querySelector('.tile--corso') || (fatte.length ? fatte[fatte.length - 1].parentNode : null);
-    if (cur) list.scrollTop += cur.getBoundingClientRect().top - list.getBoundingClientRect().top - (list.clientHeight - cur.offsetHeight) / 2;
+    if (!cur) return;
+    const c = cur.getBoundingClientRect(), l = list.getBoundingClientRect();
+    list.scrollTop += c.top - l.top - (list.clientHeight - cur.offsetHeight) / 2;
+    list.scrollLeft += c.left - l.left - (list.clientWidth - cur.offsetWidth) / 2;      /* schermo stretto: una riga sola */
   }
 
   /* Sotto la tessera, staccati da lei: ciò che sta fuori dall'allenamento (il resoconto).
