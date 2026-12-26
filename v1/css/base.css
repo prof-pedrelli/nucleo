@@ -657,10 +657,10 @@ html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
   .play-layout--3.play-layout--tiles { grid-template-columns: minmax(0, 1fr) var(--col-lato) minmax(0, var(--col-gioco)) var(--col-lato) minmax(0, 1fr); }
   .play-layout--tiles > .rules-panel, .play-layout--tiles > .session-banner { grid-column: 2 / -2; }
   .play-layout--tiles > .tiles-col { grid-column: 2; position: sticky; top: 1rem; align-self: start; margin: 0; max-height: calc(100vh - 2rem); }
-  .play-layout--tiles > .tiles-col:has(> .tiles-extra > :not([hidden])) { height: var(--col-alto, calc(100vh - 2rem)); }
+  .play-layout--tiles > .tiles-col:has(> .tiles-extra > :not([hidden])) { max-height: var(--col-alto, calc(100vh - 2rem)); }
   .play-layout--tiles .tiles { min-height: 0; overflow-y: auto; }
   .play-layout--tiles .tiles > * { flex-shrink: 0; }    /* se lo spazio non basta scorre la scheda, i pezzi non si schiacciano */
-  .play-layout--tiles .tiles-extra { flex: none; margin-top: auto; }
+  .play-layout--tiles .tiles-extra { flex: none; }
   /* Con lo spazio sotto, la scheda è più corta: «Resoconto» scorre con il resto, così non copre le tessere. */
   .play-layout--tiles > .tiles-col:has(> .tiles-extra > :not([hidden])) .tiles__real { position: static; }
   .play-layout--tiles > .game-col { grid-column: 3; }

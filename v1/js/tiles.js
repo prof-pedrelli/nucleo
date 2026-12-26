@@ -8,8 +8,8 @@
      (evento «logicalab:session»). Nessun codice nelle singole app.
      La scheda (nav.tiles) ha il titoletto «Sessione» e il bordo nel colore della sessione; senza una sessione in corso
      (anche in pausa) titolo e bordo sono grigi (.tiles--vuota). Scheda e spazio sotto stanno nella colonna .tiles-col.
-     .tiles-extra è uno spazio vuoto, fuori dal bordo, che ogni suite può riempire: se ha un contenuto visibile, su schermo
-     largo la colonna occupa l'altezza dello schermo e lo spazio resta ancorato in fondo (non si sposta con la sessione).
+     .tiles-extra è uno spazio vuoto, fuori dal bordo, che ogni suite può riempire: su schermo largo sta subito sotto la
+     scheda; se la colonna non ci sta nello schermo, resta in vista in basso e scorre solo la scheda.
      Schermo largo: scheda a sinistra dello schema (colonna in più di .play-layout--3), tessere in griglia.
      Schermo stretto (≤ 860 px) o pagina senza .play-layout: striscia orizzontale sopra lo schema.
      Toccando una tessera, la sua descrizione compare in una riga piccola in cima alla colonna dello schema.
@@ -206,7 +206,7 @@ LogicaLab.tiles = (function () {
     };
   }
 
-  /* L'altezza della colonna quando sotto c'è qualcosa: fino in fondo allo schermo, anche prima che si fermi in alto. */
+  /* L'altezza massima della colonna quando sotto c'è qualcosa: fino in fondo allo schermo, anche prima che si fermi in alto. */
   function ancora(col, extra) {
     let attesa = false;
     function misura() {
