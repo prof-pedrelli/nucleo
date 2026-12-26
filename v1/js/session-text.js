@@ -129,7 +129,7 @@ LogicaLab.sessionText = (function () {
       scambio: t => 'Riprendendo un\u2019altra sessione, «' + t + '» va in pausa.',
       pausaDalle: ora => 'in pausa dalle ' + ora,
       nuova: 'Nuova sessione',
-      notaLezione: 'Sono le sessioni di questa lezione: prima di lasciare il posto usa \u00abConcludi attività\u00bb, in alto.',
+      notaLezione: 'Sono le sessioni di questa lezione: prima di lasciare il posto usa \u00abConcludi attività\u00bb.',
       nota: 'Le sessioni si cancellano da sole 4 ore dopo l\u2019ultima attività. Se più persone usano questo computer, scarica il resoconto e concludi la sessione prima di lasciare il posto.'
     }
   };
@@ -240,7 +240,7 @@ LogicaLab.sessionText = (function () {
       scambio: t => 'Riprendendo un\u2019altra sessione, «' + t + '» va in pausa.',
       pausaDalle: ora => 'in pausa dalle ' + ora,
       nuova: 'Nuova sessione',
-      notaLezione: 'Sono le sessioni di questa lezione: prima di lasciare il posto usate \u00abConcludi attività\u00bb, in alto.',
+      notaLezione: 'Sono le sessioni di questa lezione: prima di lasciare il posto usate \u00abConcludi attività\u00bb.',
       nota: 'Le sessioni si cancellano da sole 4 ore dopo l\u2019ultima attività. Se più persone usano questo computer, scarica il resoconto e concludi la sessione prima di lasciare il posto.'
     }
   };
