@@ -274,7 +274,7 @@ details.rules ul { margin: .5rem 0 0; padding-left: 1.2rem; }
 
 /* Scheda dello schema: la griglia e i comandi hanno la stessa larghezza.
    Al massimo 680 px, ma non più alta dello schermo (lo schema è quadrato; sotto ci sono i pulsanti, sopra la riga delle regole). */
-.game-col, .tiles, .side-panel {
+.game-col, .tiles-col, .side-panel {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .game-col { width: min(100%, var(--col-gioco)); margin: 0 auto; padding: var(--scheda-pad); }
@@ -564,26 +564,25 @@ details.rules-panel li + li { margin-top: 0; }
 html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
 
 /* ---------- Scheda della sessione (tiles.js): chi gioca e il percorso a tessere ---------- */
-.tiles-col { margin: 0 0 .5rem; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.tiles-col { margin: 0 0 .5rem; display: flex; flex-direction: column; min-width: 0; }
+.tiles-col:has(> .tiles[hidden]) { border: 0; box-shadow: none; background: none; }
 .tiles-extra:not(:has(> :not([hidden]))) { display: none; }
-/* Il bordo della scheda: nel colore della sessione, grigio se non ce n'è una. Lo spessore non cambia: nulla si sposta. */
-.tiles { border: 2px solid var(--sess); }
-.tiles.tiles--vuota { border-color: var(--line); }
-.tiles__section { margin: 0; flex: none; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; line-height: 1.2; color: var(--sess); }
-.tiles--vuota .tiles__section { color: var(--text-soft); }
-.tiles { margin: 0; padding: var(--scheda-pad); display: flex; flex-direction: column; gap: .5rem; }
+.tiles-extra { border-top: 1px solid var(--line); padding: .5rem; }        /* la linea tra le due zone */
+.tiles { margin: 0; padding: .5rem; display: flex; flex-direction: column; gap: .4rem; }
+.tiles__body { display: flex; flex-direction: column; gap: .4rem; }
+.tiles__section { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; line-height: 1.2; }
+.tiles__invito { display: block; font-size: .85rem; line-height: 1.3; }
 .tiles[hidden] { display: none; }
 .tiles__head { background: var(--sess); color: var(--sess-on); padding: .4rem .65rem; line-height: 1.3; overflow-wrap: anywhere; border-radius: var(--radius-sm); }
-.tiles__head--vuota { background: var(--surface-2); color: var(--text); }
+.tiles--vuota .tiles__head { background: var(--surface-2); color: var(--text-soft); }
 .tiles__title { display: block; font-size: .95rem; font-weight: 600; }
 .tiles__goal { display: block; font-size: .85rem; }
 .tiles__start { width: 100%; }
 /* La tessera colorata: più alta, con titolo, nomi, orario di inizio e le due azioni sulla sessione (modifica, concludi) */
-.tiles__head:not(.tiles__head--vuota) { padding: .75rem .85rem .85rem; line-height: 1.4; }
-.tiles__head:not(.tiles__head--vuota) .tiles__title { font-size: 1.1rem; margin-bottom: .15rem; }
-.tiles__who { display: block; font-size: .95rem; margin-bottom: .2rem; }
+.tiles__title { overflow-wrap: anywhere; }
+.tiles__who { display: block; font-size: .95rem; }
 /* Il riquadro «come» e «cosa» dentro la tessera: due scelte consapevoli, con il loro spazio */
-.tiles__box { margin-top: .65rem; padding: .6rem .7rem; background: var(--surface); color: var(--text); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: .6rem; }
+.tiles__box { padding: .6rem .7rem; background: var(--surface-2); color: var(--text); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: .6rem; }
 .tiles__row { display: flex; flex-direction: column; gap: .2rem; }
 .tiles__lab { font-size: .75rem; font-weight: 600; letter-spacing: .02em; color: var(--text-soft); }
 .tiles__mode { display: flex; align-items: center; gap: .6rem; }
@@ -600,16 +599,16 @@ html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
 .time-bar__fill { width: 0; height: 100%; border-radius: 999px; background: var(--sess); }
 @media (forced-colors: active) { .time-bar__fill { forced-color-adjust: none; background: Highlight; } }
 .tiles__intent { font-size: .95rem; line-height: 1.3; }
-.tiles__act { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .65rem; }
+.tiles__act { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tiles__btn {
   font: inherit; font-size: .85rem; font-weight: 600; line-height: 1.2; cursor: pointer;
   min-height: 2.25rem; padding: .3rem .65rem; border-radius: var(--radius-sm);
-  border: 2px solid var(--sess-on); background: var(--sess-on); color: var(--sess);
+  border: 2px solid var(--sess); background: var(--sess); color: var(--sess-on);
 }
-.tiles__btn--line { background: transparent; color: var(--sess-on); }
-.tiles__btn:focus-visible { outline: 3px solid var(--sess-on); outline-offset: 2px; }
+.tiles__btn--line { background: transparent; color: var(--sess); }
+.tiles__btn:focus-visible { outline: 3px solid var(--sess); outline-offset: 2px; }
 /* Fuori dall'allenamento: il resoconto, in fondo e staccati dalla tessera */
-.tiles__real { display: flex; flex-direction: column; gap: .35rem; margin-top: .35rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+.tiles__real { display: flex; flex-direction: column; gap: .35rem; padding-top: .45rem; border-top: 1px solid var(--line); }
 .tiles__real[hidden], .tiles__rbtn[hidden] { display: none; }
 .tiles__rbtn { width: 100%; }
 .tiles__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; overflow-y: auto; }
@@ -638,7 +637,9 @@ html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
 .tiles__apri { display: none; }
 @media (max-width: 860px) {
   .tiles__apri { display: inline-block; }
-  .tiles__head:not(.tiles__head--vuota):not(.tiles__head--aperta) > :is(.tiles__goal, .tiles__box) { display: none; }
+  .tiles:not(.tiles--aperta) .tiles__box { display: none; }
+  .tiles__head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .6rem; }
+  .tiles__section { flex: 1 0 100%; }
   .tiles__list { flex-wrap: nowrap; overflow: auto hidden; }
   .tiles__list > * { flex: none; }
 }
@@ -646,20 +647,15 @@ html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
    con l'intestazione, le tessere in fila e, sotto, la riga della sessione che si apre sui dettagli. */
 @media (min-width: 861px) and (max-width: 1199px) {
   .play-layout--tiles > .tiles-col { grid-column: 2 / -2; margin: 0; }
-  .play-layout--tiles .tiles { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); align-items: start; column-gap: .75rem; }
+  .play-layout--tiles .tiles__body { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); align-items: start; column-gap: .75rem; }
   .play-layout--tiles > .game-col { grid-column: 2; }
   .play-layout--tiles > .side-panel { grid-column: 3; }
-  .play-layout--tiles .tiles__section { grid-column: 1 / -1; grid-row: 1; }
-  .play-layout--tiles .tiles__head { grid-column: 1; grid-row: 2; }
-  .play-layout--tiles .tiles__list { grid-column: 2; grid-row: 2; }
-  .play-layout--tiles .tiles__start { grid-column: 2; grid-row: 2; justify-self: start; width: auto; }
-  .play-layout--tiles .tiles__slot { grid-column: 1 / -1; grid-row: 3; }
-  .play-layout--tiles .tiles__real { grid-column: 1 / -1; grid-row: 4; flex-direction: row; flex-wrap: wrap; }
+  .play-layout--tiles .tiles__body > * { grid-column: 1; }
+  .play-layout--tiles .tiles__body > .tiles__list { grid-column: 2; grid-row: 1 / span 6; }
+  .play-layout--tiles .tiles__body > .session-banner { grid-column: 1 / -1; }
+  .play-layout--tiles .tiles__start { justify-self: start; width: auto; }
+  .play-layout--tiles .tiles__real { flex-direction: row; flex-wrap: wrap; }
   .play-layout--tiles .tiles__rbtn { width: auto; }
-  .tiles > .session-banner { grid-column: 1 / -1; grid-row: 2; }
-  .tiles--avviso .tiles__head, .tiles--avviso .tiles__list, .tiles--avviso .tiles__start { grid-row: 3; }
-  .tiles--avviso .tiles__slot { grid-row: 4; }
-  .tiles--avviso .tiles__real { grid-row: 5; }
 }
 /* Schermo largo (da 1200 px): tre fasce, le due laterali larghe uguali: la sessione a sinistra, lo schema al centro, le azioni a destra */
 @media (min-width: 1200px) {
@@ -667,22 +663,23 @@ html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
   .play-layout--tiles > .rules-panel, .play-layout--tiles > .session-banner { grid-column: 2 / -2; }
   .play-layout--tiles > .tiles-col { grid-column: 2; position: sticky; top: 1rem; align-self: start; margin: 0; max-height: calc(100vh - 2rem); }
   .play-layout--tiles > .tiles-col { max-height: var(--col-alto, calc(100vh - 2rem)); }
-  /* La scheda sta nell'altezza disponibile: scorrono solo le tessere (almeno una fila). Se non basta ancora, scorre la scheda. */
-  .play-layout--tiles .tiles { min-height: 0; overflow-y: auto; padding-block: .5rem; gap: .35rem; }
+  /* La colonna sta nell'altezza disponibile: fascia, «Resoconto» e zona 2 restano fermi, scorre il corpo della sessione. */
+  .play-layout--tiles > .tiles-col { overflow-y: auto; }
+  .play-layout--tiles .tiles { flex: 1 1 auto; min-height: 12rem; }
   .play-layout--tiles .tiles > * { flex-shrink: 0; }
+  .play-layout--tiles .tiles > .tiles__body { flex: 1 1 0; flex-basis: auto; flex-shrink: 1; min-height: 0; overflow-y: auto; }
+  .play-layout--tiles .tiles__body > * { flex-shrink: 0; }
   .play-layout--tiles .tiles-extra { flex: none; }
   .play-layout--tiles > .game-col { grid-column: 3; }
   .play-layout--tiles > .side-panel { grid-column: 4; }
-  .play-layout--tiles .tiles__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); align-content: start; flex: 0 1 auto; min-height: 3.1rem; overflow-y: auto; }
+  .play-layout--tiles .tiles__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); align-content: start; max-height: 9.6rem; overflow-y: auto; }
   .play-layout--tiles .tile__btn, .play-layout--tiles .tile__txt { width: 100%; min-width: 0; }
-  /* «Resoconto» restano in vista in fondo alla fascia, anche se le tessere sono tante */
-  .play-layout--tiles .tiles__real { position: sticky; bottom: 0; background: var(--surface); padding-bottom: .1rem; }
   /* Scheda compatta: «come» e «cosa» su una riga ciascuno (le etichette restano per chi usa il lettore di schermo), pulsanti su due righe. */
-  .play-layout--tiles .tiles__head:not(.tiles__head--vuota) { padding: .45rem .7rem .55rem; line-height: 1.3; }
-  .play-layout--tiles .tiles__head:not(.tiles__head--vuota) .tiles__title { font-size: 1rem; margin-bottom: 0; }
-  .play-layout--tiles .tiles__who { font-size: .9rem; margin-bottom: 0; }
+  .play-layout--tiles .tiles__head { padding: .35rem .65rem .4rem; line-height: 1.25; }
+  .play-layout--tiles .tiles__title { font-size: 1rem; }
+  .play-layout--tiles .tiles__who { font-size: .9rem; }
   .play-layout--tiles .tiles__goal { font-size: .8rem; }
-  .play-layout--tiles .tiles__box { margin-top: .3rem; padding: .3rem .4rem; gap: .2rem; }
+  .play-layout--tiles .tiles__box { padding: .3rem .4rem; gap: .2rem; }
   .play-layout--tiles .tiles__lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .play-layout--tiles .tiles__row { position: relative; flex-direction: row; flex-wrap: wrap; gap: .2rem; }
   .play-layout--tiles .tiles__row > * { min-width: 0; }
@@ -693,11 +690,11 @@ html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
   .play-layout--tiles .tiles__modedet { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .8rem; }
   .play-layout--tiles .tiles__row > .time-bar { flex: 1 1 100%; }
   .play-layout--tiles .tiles__intent { flex: 1; font-size: .85rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .play-layout--tiles .tiles__act { margin-top: .4rem; gap: .3rem; }
+  .play-layout--tiles .tiles__act { gap: .3rem; }
   .play-layout--tiles .tiles__btn { padding-block: .2rem; min-height: 1.9rem; }
   .play-layout--tiles .tiles .ses-details > summary { font-size: .82rem; line-height: 1.3; }
   .play-layout--tiles .tiles .ses-details:not([open]) > summary > * { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .play-layout--tiles .tiles__real { margin-top: 0; padding-top: .4rem; }
+  .play-layout--tiles .tiles__real { padding-top: .4rem; }
 }
 /* Scelta del colore nella finestra della sessione */
 .sess-colors { border: 0; padding: 0; margin: 0; }

@@ -9,9 +9,10 @@ Le suite le caricano da `https://prof-pedrelli.github.io/nucleo/v1/`: non ne ten
 - Correzioni e aggiunte compatibili vanno in `v1/`; un cambiamento che può rompere qualcosa va in `v2/`.
 
 ## Colonna della sessione
-`js/tiles.js` crea `.tiles-col`: la scheda `.tiles` («Sessione», con il bordo nel colore della sessione, grigio se non è in corso)
-e sotto `.tiles-extra`, uno spazio vuoto e nascosto che ogni suite può riempire da un proprio file. Il riempimento va fatto dopo
-che `tiles.js` ha creato la colonna (per esempio con `setTimeout` dentro `DOMContentLoaded`).
+`js/tiles.js` crea `.tiles-col`, un riquadro unico con due zone. Zona 1, `.tiles`: fascia `.tiles__head` nel colore della sessione
+(«Sessione», nome, orario; grigia se non è in corso), corpo `.tiles__body` e «Resoconto». Zona 2, `.tiles-extra`: sotto una linea,
+vuota e nascosta, ogni suite può riempirla da un proprio file. Il riempimento va fatto dopo che `tiles.js` ha creato la colonna
+(per esempio con `setTimeout` dentro `DOMContentLoaded`). Sul telefono «Mostra dettagli» mette la classe `tiles--aperta` su `.tiles`.
 
 ## Identità di una suite
 Ogni suite ha `shared/js/suite.js` (`LogicaLab.suite`: `nome`, `motto`, `chiave`, `chiaveFile`, `logo`, `esempio`), caricato prima di `settings.js`.
