@@ -6,6 +6,10 @@
      «Modifica sessione», «Metti in pausa» e «Concludi sessione»), la riga che si apre sui dettagli (.ses-details), le tessere e, in fondo e staccati,
      «Resoconto». Sempre presente: senza sessione invita a iniziarne una. Si aggiorna da sola quando la sessione cambia
      (evento «logicalab:session»). Nessun codice nelle singole app.
+     La scheda (nav.tiles) ha il titoletto «Sessione» e il bordo nel colore della sessione; senza una sessione in corso
+     (anche in pausa) titolo e bordo sono grigi (.tiles--vuota). Scheda e spazio sotto stanno nella colonna .tiles-col.
+     .tiles-extra è uno spazio vuoto, fuori dal bordo, che ogni suite può riempire: se ha un contenuto visibile, su schermo
+     largo la colonna occupa l'altezza dello schermo e lo spazio resta ancorato in fondo (non si sposta con la sessione).
      Schermo largo: scheda a sinistra dello schema (colonna in più di .play-layout--3), tessere in griglia.
      Schermo stretto (≤ 860 px) o pagina senza .play-layout: striscia orizzontale sopra lo schema.
      Toccando una tessera, la sua descrizione compare in una riga piccola in cima alla colonna dello schema.
@@ -81,11 +85,12 @@ LogicaLab.tiles = (function () {
     const sum = S && S.summary();
     root.hidden = false;
     const slot = root.querySelector('.tiles__slot');        /* la sessione (riga di riepilogo) non si ridisegna: resta dov'è */
-    Array.prototype.slice.call(root.children).forEach(function (c) { if (c !== slot && c !== real.el && !c.classList.contains('session-banner')) root.removeChild(c); });
+    Array.prototype.slice.call(root.children).forEach(function (c) { if (c !== slot && c !== real.el && !c.classList.contains('session-banner') && !c.classList.contains('tiles__section')) root.removeChild(c); });
     caption.textContent = '';
     const det = document.querySelector('.ses-details');
     if (det) det.hidden = !sum;                              /* senza sessione non c'è nulla da dettagliare */
     real.update(sum);
+    root.classList.toggle('tiles--vuota', !sum);
     if (!sum) {                                   /* la scheda c'è sempre: senza sessione invita a iniziarne una */
       caption.hidden = true;
       root.setAttribute('aria-label', 'Sessione di allenamento: nessuna sessione in corso');
@@ -201,6 +206,22 @@ LogicaLab.tiles = (function () {
     };
   }
 
+  /* L'altezza della colonna quando sotto c'è qualcosa: fino in fondo allo schermo, anche prima che si fermi in alto. */
+  function ancora(col, extra) {
+    let attesa = false;
+    function misura() {
+      attesa = false;
+      const alto = window.innerHeight - Math.max(16, col.getBoundingClientRect().top) - 16;
+      col.style.setProperty('--col-alto', Math.round(alto) + 'px');
+    }
+    function chiedi() { if (!attesa) { attesa = true; window.requestAnimationFrame(misura); } }
+    window.addEventListener('scroll', chiedi, { passive: true });
+    window.addEventListener('resize', chiedi);
+    document.addEventListener('logicalab:session', chiedi);
+    if (window.MutationObserver) new MutationObserver(chiedi).observe(extra, { childList: true, subtree: true, attributes: true });
+    chiedi();
+  }
+
   function mount() {
     const col = document.querySelector('.game-col');
     if (!col || document.querySelector('.tiles')) return;
@@ -211,15 +232,19 @@ LogicaLab.tiles = (function () {
     caption.hidden = true;
     col.insertBefore(caption, col.firstChild);
     if (layout) layout.classList.add('play-layout--tiles');
-    if (layout) layout.insertBefore(root, col);       /* colonna a sinistra (o striscia sopra, su schermi stretti) */
-    else col.insertBefore(root, col.firstChild);
+    const colonna = el('div', 'tiles-col');
+    const extra = el('div', 'tiles-extra');
+    colonna.append(root, extra);
+    if (layout) layout.insertBefore(colonna, col);    /* colonna a sinistra (o striscia sopra, su schermi stretti) */
+    else col.insertBefore(colonna, col.firstChild);
+    root.appendChild(el('p', 'tiles__section', 'Sessione'));
     /* La sessione (riga di riepilogo che si apre sui dettagli: nome, titolo, obiettivo, resoconto, altre sessioni)
        sta in questa scheda, sotto l'intestazione. Su schermi stretti (≤ 860 px, una colonna) torna in fondo al pannello
        delle azioni, come prima, per non spingere in basso lo schema. */
     const slot = el('div', 'tiles__slot');
     root.appendChild(slot);
     const avviso = document.querySelector('.session-banner');   /* l'avviso (pausa, obiettivo raggiunto) sta in cima a questa scheda */
-    if (avviso) { root.insertBefore(avviso, root.firstChild); root.classList.toggle('tiles--avviso', !avviso.hidden); }
+    if (avviso) { root.insertBefore(avviso, slot); root.classList.toggle('tiles--avviso', !avviso.hidden); }
     const real = buildReal();
     root.appendChild(real.el);
     const det = document.querySelector('.side-panel .ses-details');
@@ -237,6 +262,7 @@ LogicaLab.tiles = (function () {
     document.addEventListener('logicalab:session', redraw);
     document.addEventListener('logicalab:schema', redraw);
     redraw();
+    ancora(colonna, extra);
   }
 
   if (typeof document !== 'undefined') {
