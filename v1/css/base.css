@@ -564,7 +564,14 @@ details.rules-panel li + li { margin-top: 0; }
 html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
 
 /* ---------- Scheda della sessione (tiles.js): chi gioca e il percorso a tessere ---------- */
-.tiles { margin: 0 0 .5rem; padding: var(--scheda-pad); display: flex; flex-direction: column; gap: .5rem; }
+.tiles-col { margin: 0 0 .5rem; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.tiles-extra:not(:has(> :not([hidden]))) { display: none; }
+/* Il bordo della scheda: nel colore della sessione, grigio se non ce n'è una. Lo spessore non cambia: nulla si sposta. */
+.tiles { border: 2px solid var(--sess); }
+.tiles.tiles--vuota { border-color: var(--line); }
+.tiles__section { margin: 0; flex: none; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; line-height: 1.2; color: var(--sess); }
+.tiles--vuota .tiles__section { color: var(--text-soft); }
+.tiles { margin: 0; padding: var(--scheda-pad); display: flex; flex-direction: column; gap: .5rem; }
 .tiles[hidden] { display: none; }
 .tiles__head { background: var(--sess); color: var(--sess-on); padding: .4rem .65rem; line-height: 1.3; overflow-wrap: anywhere; border-radius: var(--radius-sm); }
 .tiles__head--vuota { background: var(--surface-2); color: var(--text); }
@@ -629,25 +636,33 @@ html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
 /* Schermi medi (861-1199 px): la sessione è una barra sopra lo schema (larga quanto schema e azioni),
    con l'intestazione, le tessere in fila e, sotto, la riga della sessione che si apre sui dettagli. */
 @media (min-width: 861px) and (max-width: 1199px) {
-  .play-layout--tiles > .tiles { grid-column: 2 / -2; margin: 0; display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); align-items: start; column-gap: .75rem; }
+  .play-layout--tiles > .tiles-col { grid-column: 2 / -2; margin: 0; }
+  .play-layout--tiles .tiles { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); align-items: start; column-gap: .75rem; }
   .play-layout--tiles > .game-col { grid-column: 2; }
   .play-layout--tiles > .side-panel { grid-column: 3; }
-  .play-layout--tiles .tiles__head { grid-column: 1; grid-row: 1; }
-  .play-layout--tiles .tiles__list { grid-column: 2; grid-row: 1; }
-  .play-layout--tiles .tiles__start { grid-column: 2; grid-row: 1; justify-self: start; width: auto; }
-  .play-layout--tiles .tiles__slot { grid-column: 1 / -1; grid-row: 2; }
-  .play-layout--tiles .tiles__real { grid-column: 1 / -1; grid-row: 3; flex-direction: row; flex-wrap: wrap; }
+  .play-layout--tiles .tiles__section { grid-column: 1 / -1; grid-row: 1; }
+  .play-layout--tiles .tiles__head { grid-column: 1; grid-row: 2; }
+  .play-layout--tiles .tiles__list { grid-column: 2; grid-row: 2; }
+  .play-layout--tiles .tiles__start { grid-column: 2; grid-row: 2; justify-self: start; width: auto; }
+  .play-layout--tiles .tiles__slot { grid-column: 1 / -1; grid-row: 3; }
+  .play-layout--tiles .tiles__real { grid-column: 1 / -1; grid-row: 4; flex-direction: row; flex-wrap: wrap; }
   .play-layout--tiles .tiles__rbtn { width: auto; }
-  .tiles > .session-banner { grid-column: 1 / -1; grid-row: 1; }
-  .tiles--avviso .tiles__head, .tiles--avviso .tiles__list, .tiles--avviso .tiles__start { grid-row: 2; }
-  .tiles--avviso .tiles__slot { grid-row: 3; }
-  .tiles--avviso .tiles__real { grid-row: 4; }
+  .tiles > .session-banner { grid-column: 1 / -1; grid-row: 2; }
+  .tiles--avviso .tiles__head, .tiles--avviso .tiles__list, .tiles--avviso .tiles__start { grid-row: 3; }
+  .tiles--avviso .tiles__slot { grid-row: 4; }
+  .tiles--avviso .tiles__real { grid-row: 5; }
 }
 /* Schermo largo (da 1200 px): tre fasce, le due laterali larghe uguali: la sessione a sinistra, lo schema al centro, le azioni a destra */
 @media (min-width: 1200px) {
   .play-layout--3.play-layout--tiles { grid-template-columns: minmax(0, 1fr) var(--col-lato) minmax(0, var(--col-gioco)) var(--col-lato) minmax(0, 1fr); }
   .play-layout--tiles > .rules-panel, .play-layout--tiles > .session-banner { grid-column: 2 / -2; }
-  .play-layout--tiles > .tiles { grid-column: 2; position: sticky; top: 1rem; align-self: start; margin: 0; max-height: calc(100vh - 2rem); overflow-y: auto; }
+  .play-layout--tiles > .tiles-col { grid-column: 2; position: sticky; top: 1rem; align-self: start; margin: 0; max-height: calc(100vh - 2rem); }
+  .play-layout--tiles > .tiles-col:has(> .tiles-extra > :not([hidden])) { height: var(--col-alto, calc(100vh - 2rem)); }
+  .play-layout--tiles .tiles { min-height: 0; overflow-y: auto; }
+  .play-layout--tiles .tiles > * { flex-shrink: 0; }    /* se lo spazio non basta scorre la scheda, i pezzi non si schiacciano */
+  .play-layout--tiles .tiles-extra { flex: none; margin-top: auto; }
+  /* Con lo spazio sotto, la scheda è più corta: «Resoconto» scorre con il resto, così non copre le tessere. */
+  .play-layout--tiles > .tiles-col:has(> .tiles-extra > :not([hidden])) .tiles__real { position: static; }
   .play-layout--tiles > .game-col { grid-column: 3; }
   .play-layout--tiles > .side-panel { grid-column: 4; }
   .play-layout--tiles .tiles__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); min-height: 0; overflow-y: visible; }
