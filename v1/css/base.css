@@ -657,18 +657,38 @@ html[data-reduce-motion="true"] .level-note--maestro { animation: none; }
   .play-layout--3.play-layout--tiles { grid-template-columns: minmax(0, 1fr) var(--col-lato) minmax(0, var(--col-gioco)) var(--col-lato) minmax(0, 1fr); }
   .play-layout--tiles > .rules-panel, .play-layout--tiles > .session-banner { grid-column: 2 / -2; }
   .play-layout--tiles > .tiles-col { grid-column: 2; position: sticky; top: 1rem; align-self: start; margin: 0; max-height: calc(100vh - 2rem); }
-  .play-layout--tiles > .tiles-col:has(> .tiles-extra > :not([hidden])) { max-height: var(--col-alto, calc(100vh - 2rem)); }
-  .play-layout--tiles .tiles { min-height: 0; overflow-y: auto; }
-  .play-layout--tiles .tiles > * { flex-shrink: 0; }    /* se lo spazio non basta scorre la scheda, i pezzi non si schiacciano */
+  .play-layout--tiles > .tiles-col { max-height: var(--col-alto, calc(100vh - 2rem)); }
+  /* La scheda sta nell'altezza disponibile: scorrono solo le tessere (almeno una fila). Se non basta ancora, scorre la scheda. */
+  .play-layout--tiles .tiles { min-height: 0; overflow-y: auto; padding-block: .5rem; gap: .35rem; }
+  .play-layout--tiles .tiles > * { flex-shrink: 0; }
   .play-layout--tiles .tiles-extra { flex: none; }
-  /* Con lo spazio sotto, la scheda è più corta: «Resoconto» scorre con il resto, così non copre le tessere. */
-  .play-layout--tiles > .tiles-col:has(> .tiles-extra > :not([hidden])) .tiles__real { position: static; }
   .play-layout--tiles > .game-col { grid-column: 3; }
   .play-layout--tiles > .side-panel { grid-column: 4; }
-  .play-layout--tiles .tiles__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); min-height: 0; overflow-y: visible; }
+  .play-layout--tiles .tiles__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); align-content: start; flex: 0 1 auto; min-height: 3.1rem; overflow-y: auto; }
   .play-layout--tiles .tile__btn, .play-layout--tiles .tile__txt { width: 100%; min-width: 0; }
   /* «Resoconto» restano in vista in fondo alla fascia, anche se le tessere sono tante */
   .play-layout--tiles .tiles__real { position: sticky; bottom: 0; background: var(--surface); padding-bottom: .1rem; }
+  /* Scheda compatta: «come» e «cosa» su una riga ciascuno (le etichette restano per chi usa il lettore di schermo), pulsanti su due righe. */
+  .play-layout--tiles .tiles__head:not(.tiles__head--vuota) { padding: .45rem .7rem .55rem; line-height: 1.3; }
+  .play-layout--tiles .tiles__head:not(.tiles__head--vuota) .tiles__title { font-size: 1rem; margin-bottom: 0; }
+  .play-layout--tiles .tiles__who { font-size: .9rem; margin-bottom: 0; }
+  .play-layout--tiles .tiles__goal { font-size: .8rem; }
+  .play-layout--tiles .tiles__box { margin-top: .3rem; padding: .3rem .4rem; gap: .2rem; }
+  .play-layout--tiles .tiles__lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .play-layout--tiles .tiles__row { position: relative; flex-direction: row; flex-wrap: wrap; gap: .2rem; }
+  .play-layout--tiles .tiles__row > * { min-width: 0; }
+  .play-layout--tiles .tiles__mode { flex: 1 1 100%; gap: .45rem; }
+  .play-layout--tiles .tiles__badge { flex: none; width: auto; min-width: 1.6rem; height: 1.6rem; padding: 0 .25rem; box-sizing: border-box; font-size: .8rem; }
+  .play-layout--tiles .tiles__modetxt { flex: 1; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; }
+  .play-layout--tiles .tiles__modename { font-size: .82rem; }
+  .play-layout--tiles .tiles__modedet { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .8rem; }
+  .play-layout--tiles .tiles__row > .time-bar { flex: 1 1 100%; }
+  .play-layout--tiles .tiles__intent { flex: 1; font-size: .85rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .play-layout--tiles .tiles__act { margin-top: .4rem; gap: .3rem; }
+  .play-layout--tiles .tiles__btn { padding-block: .2rem; min-height: 1.9rem; }
+  .play-layout--tiles .tiles .ses-details > summary { font-size: .82rem; line-height: 1.3; }
+  .play-layout--tiles .tiles .ses-details:not([open]) > summary > * { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .play-layout--tiles .tiles__real { margin-top: 0; padding-top: .4rem; }
 }
 /* Scelta del colore nella finestra della sessione */
 .sess-colors { border: 0; padding: 0; margin: 0; }

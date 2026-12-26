@@ -9,7 +9,7 @@
      La scheda (nav.tiles) ha il titoletto «Sessione» e il bordo nel colore della sessione; senza una sessione in corso
      (anche in pausa) titolo e bordo sono grigi (.tiles--vuota). Scheda e spazio sotto stanno nella colonna .tiles-col.
      .tiles-extra è uno spazio vuoto, fuori dal bordo, che ogni suite può riempire: su schermo largo sta subito sotto la
-     scheda; se la colonna non ci sta nello schermo, resta in vista in basso e scorre solo la scheda.
+     scheda; se la colonna non ci sta nello schermo, resta in vista in basso: nella scheda scorrono le tessere e «Resoconto» resta fisso.
      Schermo largo: scheda a sinistra dello schema (colonna in più di .play-layout--3), tessere in griglia.
      Schermo stretto (≤ 860 px) o pagina senza .play-layout: striscia orizzontale sopra lo schema.
      Toccando una tessera, la sua descrizione compare in una riga piccola in cima alla colonna dello schema.
@@ -73,7 +73,9 @@ LogicaLab.tiles = (function () {
     if (frase) {
       const cosa = el('div', 'tiles__row');
       cosa.appendChild(el('span', 'tiles__lab', tx.tabs[2]));
-      cosa.appendChild(el('span', 'tiles__intent', frase));
+      const testo = el('span', 'tiles__intent', frase);
+      testo.title = frase;                                  /* su schermo largo sta su una riga: intera al passaggio del mouse */
+      cosa.appendChild(testo);
       box.appendChild(cosa);
     }
     return box;
@@ -178,11 +180,15 @@ LogicaLab.tiles = (function () {
       }
     }
     root.insertBefore(list, real.el.parentNode === root ? real.el : null);
-    /* Fascia lunga: resta nell'altezza dello schermo e scorre da sola fino alla tappa in corso */
-    const cur = list.querySelector('.tile--corso');
-    if (cur && list.scrollHeight > list.clientHeight) {
-      list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 2);
-    }
+    window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { inVista(list); }); });
+  }
+
+  /* Tante tessere: scorrono solo loro, e la prova in corso (o l'ultima fatta) resta in vista. */
+  function inVista(list) {
+    if (!list || list.scrollHeight <= list.clientHeight) return;
+    const fatte = list.querySelectorAll('.tile__btn');
+    const cur = list.querySelector('.tile--corso') || (fatte.length ? fatte[fatte.length - 1].parentNode : null);
+    if (cur) list.scrollTop += cur.getBoundingClientRect().top - list.getBoundingClientRect().top - (list.clientHeight - cur.offsetHeight) / 2;
   }
 
   /* Sotto la tessera, staccati da lei: ciò che sta fuori dall'allenamento (il resoconto).
@@ -206,13 +212,14 @@ LogicaLab.tiles = (function () {
     };
   }
 
-  /* L'altezza massima della colonna quando sotto c'è qualcosa: fino in fondo allo schermo, anche prima che si fermi in alto. */
+  /* L'altezza massima della colonna: fino in fondo allo schermo, anche prima che si fermi in alto. */
   function ancora(col, extra) {
-    let attesa = false;
+    let attesa = false, prima = 0;
     function misura() {
       attesa = false;
       const alto = window.innerHeight - Math.max(16, col.getBoundingClientRect().top) - 16;
       col.style.setProperty('--col-alto', Math.round(alto) + 'px');
+      if (Math.round(alto) !== prima) { prima = Math.round(alto); inVista(col.querySelector('.tiles__list')); }
     }
     function chiedi() { if (!attesa) { attesa = true; window.requestAnimationFrame(misura); } }
     window.addEventListener('scroll', chiedi, { passive: true });

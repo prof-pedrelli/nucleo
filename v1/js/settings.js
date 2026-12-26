@@ -240,7 +240,7 @@ LogicaLab.settings = (function () {
     help.className = 'field__help';
     const att = LogicaLab.activity.current();
     help.textContent = att
-      ? 'È attiva la lezione della classe ' + att.classe + '. Per finirla usa «Concludi attività», in alto. Un codice diverso ne inizia un\u2019altra.'
+      ? 'È attiva la lezione della classe ' + att.classe + '. Per finirla usa «Concludi attività». Un codice diverso ne inizia un\u2019altra.'
       : 'Incolla il codice che trovi su Classroom. Senza codice non cambia nulla.';
     field.append(label, input, help);
     const esito = document.createElement('p');
