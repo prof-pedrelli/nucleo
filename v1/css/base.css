@@ -506,6 +506,20 @@ details.rules-panel li + li { margin-top: 0; }
 .coords-frame[data-coords="foglio"] .coords-cols span,
 .coords-frame[data-coords="foglio"] .coords-rows span { background: var(--surface-2); padding: .2rem 0; }
 .coords-frame[data-coords="foglio"] .coords-rows span { padding: 0 .2rem; }
+/* Senza spazio riservato: vale solo se l'app mette data-compact sul riquadro (le altre suite non cambiano).
+   «chiuso»: solo lo schema, centrato e grande quanto il riquadro.
+   «aperto»: la colonna e la riga delle etichette sono larghe uguali, così il riquadro resta alto quanto prima. */
+.coords-frame[data-compact="chiuso"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board"; gap: 0; }
+.coords-frame[data-compact="chiuso"] > .coords-cols,
+.coords-frame[data-compact="chiuso"] > .coords-rows { display: none; }
+.coords-frame[data-compact="aperto"] { --lab: 1.5rem; grid-template-columns: var(--lab) minmax(0, 1fr); gap: 0; }
+.coords-frame[data-compact="aperto"][data-coords="foglio"]  { grid-template-rows: var(--lab) auto; }
+.coords-frame[data-compact="aperto"][data-coords="scacchi"] { grid-template-rows: auto var(--lab); }
+.coords-frame[data-compact="aperto"] > .coords-cols { align-self: stretch; margin: 0 3px .25rem; }
+.coords-frame[data-compact="aperto"][data-coords="scacchi"] > .coords-cols { margin: .25rem 3px 0; }
+.coords-frame[data-compact="aperto"] > .coords-rows { margin: 3px .25rem 3px 0; }
+.coords-frame[data-compact="aperto"] > .coords-cols span,
+.coords-frame[data-compact="aperto"] > .coords-rows span { min-width: 0; padding: 0; }
 
 /* Livello suggerito (shared/js/level-hints.js): note gentili, mai bloccanti */
 .level-note, .level-suggest {
